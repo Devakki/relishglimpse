@@ -1,0 +1,21 @@
+# Backend (Laravel)
+backend/.env
+backend/vendor/
+backend/storage/logs/
+backend/storage/app/tmp/
+backend/bootstrap/cache/
+backend/node_modules/
+backend/public/hot
+backend/public/storage
+
+# Flutter
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.pub-cache/
+mobile/build/
+mobile/android/local.properties
+mobile/android/.gradle/
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/*.iml

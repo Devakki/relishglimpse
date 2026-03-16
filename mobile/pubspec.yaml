@@ -1,0 +1,51 @@
+name: relish_glimpse
+description: Relish Glimpse - Photography Gallery App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Networking
+  dio: ^5.7.0
+
+  # Image handling
+  flutter_image_compress: ^2.3.0
+  cached_network_image: ^3.4.1
+  photo_view: ^0.15.0
+  image_picker: ^1.1.2
+
+  # Storage & Permissions
+  path_provider: ^2.1.5
+  permission_handler: ^11.3.1
+
+  # Sharing & QR
+  share_plus: ^10.1.4
+  qr_flutter: ^4.1.0
+
+  # Push notifications
+  firebase_messaging: ^15.2.4
+  firebase_core: ^3.8.1
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Utils
+  shared_preferences: ^2.3.4
+  intl: ^0.19.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
