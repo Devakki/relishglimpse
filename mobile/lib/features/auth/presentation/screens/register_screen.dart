@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import '../../data/auth_repository.dart';
 import '../../../../core/api/api_client.dart';
-import '../../../albums/presentation/screens/album_list_screen.dart';
+import '../../../../core/models/user.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+  final void Function(User user) onLogin;
+
+  const RegisterScreen({super.key, required this.onLogin});
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -31,14 +33,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
     setState(() => _isLoading = true);
     try {
       final repo = AuthRepository(ApiClient());
-      await repo.register(
+      final result = await repo.register(
         _nameController.text.trim(),
         _emailController.text.trim(),
         _passwordController.text,
       );
       if (mounted) {
-        Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (_) => const AlbumListScreen()));
+        widget.onLogin(result.user);
+        Navigator.pop(context);
       }
     } catch (e) {
       if (mounted) {

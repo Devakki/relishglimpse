@@ -67,14 +67,19 @@ class PhotoController extends Controller
         return response()->json(['message' => 'Photo deleted.']);
     }
 
-    public function download(Request $request, int $albumId): JsonResponse
+    public function download(Request $request, int $albumId)
     {
         $photographer = $request->user()->photographer;
         $album = Album::where('photographer_id', $photographer->id)
             ->with('photos')
             ->findOrFail($albumId);
 
-        $zipPath = storage_path("app/tmp/album_{$album->id}_" . time() . '.zip');
+        $tmpDir = storage_path('app/tmp');
+        if (! is_dir($tmpDir)) {
+            mkdir($tmpDir, 0755, true);
+        }
+
+        $zipPath = "{$tmpDir}/album_{$album->id}_" . time() . '.zip';
         $zip = new ZipArchive();
         $zip->open($zipPath, ZipArchive::CREATE);
 
@@ -87,6 +92,9 @@ class PhotoController extends Controller
 
         $zip->close();
 
-        return response()->download($zipPath)->deleteFileAfterSend(true);
+        $safeEventName = preg_replace('/[^A-Za-z0-9_\-]/', '_', $album->event_name);
+
+        return response()->download($zipPath, "{$safeEventName}.zip")
+            ->deleteFileAfterSend(true);
     }
 }

@@ -46,6 +46,13 @@ class AlbumController extends Controller
             ->with('photos')
             ->findOrFail($id);
 
+        // Attach signed URLs so the app can display photos
+        $album->photos->transform(function ($photo) {
+            $photo->original_url = Storage::disk('s3')->temporaryUrl($photo->original_path, now()->addHours(6));
+            $photo->thumbnail_url = Storage::disk('s3')->temporaryUrl($photo->thumbnail_path, now()->addHours(6));
+            return $photo;
+        });
+
         return response()->json($album);
     }
 

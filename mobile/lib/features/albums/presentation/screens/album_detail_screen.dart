@@ -179,7 +179,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen> {
                                     ),
                                   ),
                                   child: CachedNetworkImage(
-                                    imageUrl: photo.thumbnailPath,
+                                    imageUrl: photo.thumbnailUrl ?? photo.thumbnailPath,
                                     fit: BoxFit.cover,
                                     placeholder: (_, __) =>
                                         const Center(child: CircularProgressIndicator()),

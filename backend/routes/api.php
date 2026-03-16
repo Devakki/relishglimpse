@@ -39,9 +39,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/albums/{id}/download', [PhotoController::class, 'download']);
 });
 
+// Public photographer portfolio (no auth required)
+Route::get('/portfolio/{id}', [PhotographerController::class, 'show']);
+Route::get('/portfolio/by-token/{token}', [PhotographerController::class, 'showByToken']);
+
 // Client access (unauthenticated)
 Route::prefix('client')->group(function () {
     Route::post('/access', [ClientController::class, 'access']);
     Route::get('/album/{token}', [ClientController::class, 'gallery']);
     Route::post('/favorite', [ClientController::class, 'favorite']);
+    Route::get('/photos/{photoId}/download', [ClientController::class, 'downloadPhoto']);
+    Route::get('/album/{token}/download', [ClientController::class, 'downloadAlbum']);
 });

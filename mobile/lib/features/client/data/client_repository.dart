@@ -34,4 +34,28 @@ class ClientRepository {
     });
     return response.data['is_favorited'] as bool;
   }
+
+  /// Returns a 6-hour signed URL for downloading the original photo.
+  Future<String?> getPhotoDownloadUrl(int photoId, String shareToken) async {
+    try {
+      final response = await _apiClient.dio.get(
+        '/client/photos/$photoId/download',
+        queryParameters: {'token': shareToken},
+      );
+      return response.data['download_url'] as String?;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Returns a signed URL to a zip archive of the entire album.
+  Future<Map<String, dynamic>?> getAlbumDownloadUrl(String shareToken) async {
+    try {
+      final response =
+          await _apiClient.dio.get('/client/album/$shareToken/download');
+      return response.data as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
+  }
 }

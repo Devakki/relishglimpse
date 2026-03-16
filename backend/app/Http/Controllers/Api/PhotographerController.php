@@ -12,9 +12,50 @@ use Intervention\Image\Laravel\Facades\Image;
 
 class PhotographerController extends Controller
 {
+    /**
+     * Public profile — accessible without auth.
+     * Includes user name, bio, contact, social links, and portfolio photos with signed URLs.
+     */
     public function show(int $id): JsonResponse
     {
         $photographer = Photographer::with('user', 'portfolioPhotos')->findOrFail($id);
+
+        // Attach signed photo URLs for portfolio
+        $photographer->portfolioPhotos->transform(function ($p) {
+            $p->photo_url = Storage::disk('s3')->temporaryUrl($p->photo_path, now()->addHours(12));
+            return $p;
+        });
+
+        // Attach signed profile photo URL
+        if ($photographer->profile_photo) {
+            $photographer->profile_photo_url = Storage::disk('s3')
+                ->temporaryUrl($photographer->profile_photo, now()->addHours(12));
+        }
+
+        return response()->json($photographer);
+    }
+
+    /**
+     * Public: return photographer info attached to a specific album/share_token.
+     * Used by clients after accessing a gallery to view photographer's portfolio.
+     */
+    public function showByToken(string $token): JsonResponse
+    {
+        $album = \App\Models\Album::where('share_token', $token)
+            ->with('photographer.user', 'photographer.portfolioPhotos')
+            ->firstOrFail();
+
+        $photographer = $album->photographer;
+
+        $photographer->portfolioPhotos->transform(function ($p) {
+            $p->photo_url = Storage::disk('s3')->temporaryUrl($p->photo_path, now()->addHours(12));
+            return $p;
+        });
+
+        if ($photographer->profile_photo) {
+            $photographer->profile_photo_url = Storage::disk('s3')
+                ->temporaryUrl($photographer->profile_photo, now()->addHours(12));
+        }
 
         return response()->json($photographer);
     }

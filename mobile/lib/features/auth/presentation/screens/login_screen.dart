@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/auth_repository.dart';
 import '../../../../core/api/api_client.dart';
+import '../../../../core/models/user.dart';
 import 'register_screen.dart';
-import '../../../albums/presentation/screens/album_list_screen.dart';
 
-class LoginScreen extends ConsumerStatefulWidget {
-  const LoginScreen({super.key});
+class LoginScreen extends StatefulWidget {
+  /// Called with the authenticated User when login/register succeeds.
+  final void Function(User user) onLogin;
+
+  const LoginScreen({super.key, required this.onLogin});
 
   @override
-  ConsumerState<LoginScreen> createState() => _LoginScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends ConsumerState<LoginScreen> {
+class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -31,11 +33,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     setState(() => _isLoading = true);
     try {
       final repo = AuthRepository(ApiClient());
-      await repo.login(_emailController.text.trim(), _passwordController.text);
-      if (mounted) {
-        Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (_) => const AlbumListScreen()));
-      }
+      final result =
+          await repo.login(_emailController.text.trim(), _passwordController.text);
+      if (mounted) widget.onLogin(result.user);
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -104,8 +104,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 16),
                 TextButton(
-                  onPressed: () => Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => const RegisterScreen())),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          RegisterScreen(onLogin: widget.onLogin),
+                    ),
+                  ),
                   child: const Text('Don\'t have an account? Register'),
                 ),
               ],
