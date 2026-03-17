@@ -45,6 +45,12 @@ class _AlbumListScreenState extends State<AlbumListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Albums'),
+        leading: Builder(
+          builder: (ctx) => IconButton(
+            icon: const Icon(Icons.menu),
+            onPressed: () => Scaffold.of(ctx).openDrawer(),
+          ),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),

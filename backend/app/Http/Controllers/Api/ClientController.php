@@ -39,10 +39,13 @@ class ClientController extends Controller
 
         $photos = $album->photos->map(function (Photo $photo) {
             return [
-                'id' => $photo->id,
-                'original_url' => Storage::disk('s3')->temporaryUrl($photo->original_path, now()->addHours(6)),
+                'id'            => $photo->id,
+                'album_id'      => $photo->album_id,
+                'original_path' => $photo->original_path,
+                'thumbnail_path'=> $photo->thumbnail_path,
+                'original_url'  => Storage::disk('s3')->temporaryUrl($photo->original_path, now()->addHours(6)),
                 'thumbnail_url' => Storage::disk('s3')->temporaryUrl($photo->thumbnail_path, now()->addHours(6)),
-                'is_favorited' => $photo->is_favorited,
+                'is_favorited'  => $photo->is_favorited,
             ];
         });
 

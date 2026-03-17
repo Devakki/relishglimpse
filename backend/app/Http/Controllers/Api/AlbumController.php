@@ -84,6 +84,10 @@ class AlbumController extends Controller
             Storage::disk('s3')->delete([$photo->original_path, $photo->thumbnail_path]);
         }
 
+        // Remove cached zip archive if it exists
+        $zipKey = "zips/{$album->id}/{$album->share_token}.zip";
+        Storage::disk('s3')->delete($zipKey);
+
         $album->delete();
 
         return response()->json(['message' => 'Album deleted.']);

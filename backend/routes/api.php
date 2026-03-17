@@ -40,14 +40,15 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 // Public photographer portfolio (no auth required)
-Route::get('/portfolio/{id}', [PhotographerController::class, 'show']);
+// NOTE: specific path must come BEFORE parameterized route to avoid conflict
 Route::get('/portfolio/by-token/{token}', [PhotographerController::class, 'showByToken']);
+Route::get('/portfolio/{id}', [PhotographerController::class, 'show']);
 
-// Client access (unauthenticated)
-Route::prefix('client')->group(function () {
-    Route::post('/access', [ClientController::class, 'access']);
+// Client access (unauthenticated) — throttled to prevent brute-force on access codes
+Route::prefix('client')->middleware('throttle:60,1')->group(function () {
+    Route::post('/access', [ClientController::class, 'access'])->middleware('throttle:20,1');
     Route::get('/album/{token}', [ClientController::class, 'gallery']);
     Route::post('/favorite', [ClientController::class, 'favorite']);
     Route::get('/photos/{photoId}/download', [ClientController::class, 'downloadPhoto']);
-    Route::get('/album/{token}/download', [ClientController::class, 'downloadAlbum']);
+    Route::get('/album/{token}/download', [ClientController::class, 'downloadAlbum'])->middleware('throttle:10,1');
 });

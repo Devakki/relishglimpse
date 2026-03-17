@@ -112,7 +112,7 @@ class _PhotographerShellState extends State<PhotographerShell> {
     if (mounted) {
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (_) => LoginScreen(onLogin: (_) {})),
+        MaterialPageRoute(builder: (_) => const _AppEntry()),
         (_) => false,
       );
     }
