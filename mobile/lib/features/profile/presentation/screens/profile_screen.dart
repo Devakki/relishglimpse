@@ -9,8 +9,9 @@ import 'edit_profile_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   final User user;
+  final VoidCallback? onMenuTap;
 
-  const ProfileScreen({super.key, required this.user});
+  const ProfileScreen({super.key, required this.user, this.onMenuTap});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -55,6 +56,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Profile'),
+        leading: widget.onMenuTap != null
+            ? IconButton(
+                icon: const Icon(Icons.menu),
+                onPressed: widget.onMenuTap,
+              )
+            : null,
         actions: [
           IconButton(
             icon: const Icon(Icons.edit),

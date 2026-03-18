@@ -6,7 +6,9 @@ import 'album_detail_screen.dart';
 import 'create_album_screen.dart';
 
 class AlbumListScreen extends StatefulWidget {
-  const AlbumListScreen({super.key});
+  final VoidCallback? onMenuTap;
+
+  const AlbumListScreen({super.key, this.onMenuTap});
 
   @override
   State<AlbumListScreen> createState() => _AlbumListScreenState();
@@ -45,12 +47,12 @@ class _AlbumListScreenState extends State<AlbumListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Albums'),
-        leading: Builder(
-          builder: (ctx) => IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () => Scaffold.of(ctx).openDrawer(),
-          ),
-        ),
+        leading: widget.onMenuTap != null
+            ? IconButton(
+                icon: const Icon(Icons.menu),
+                onPressed: widget.onMenuTap,
+              )
+            : null,
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),

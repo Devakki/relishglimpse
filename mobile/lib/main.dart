@@ -104,6 +104,9 @@ class PhotographerShell extends StatefulWidget {
 
 class _PhotographerShellState extends State<PhotographerShell> {
   int _currentIndex = 0;
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  void _openDrawer() => _scaffoldKey.currentState?.openDrawer();
 
   Future<void> _logout() async {
     try {
@@ -123,16 +126,17 @@ class _PhotographerShellState extends State<PhotographerShell> {
     final photographer = widget.user.photographer;
 
     final pages = [
-      const AlbumListScreen(),
+      AlbumListScreen(onMenuTap: _openDrawer),
       if (photographer != null)
-        PortfolioScreen(photographer: photographer)
+        PortfolioScreen(photographer: photographer, onMenuTap: _openDrawer)
       else
         const Center(child: Text('Profile not set up')),
-      ProfileScreen(user: widget.user),
+      ProfileScreen(user: widget.user, onMenuTap: _openDrawer),
       const ClientAccessScreen(),
     ];
 
     return Scaffold(
+      key: _scaffoldKey,
       body: IndexedStack(index: _currentIndex, children: pages),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,

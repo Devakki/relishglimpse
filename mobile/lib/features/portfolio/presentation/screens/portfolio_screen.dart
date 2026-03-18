@@ -11,8 +11,9 @@ import '../../../profile/data/profile_repository.dart';
 
 class PortfolioScreen extends StatefulWidget {
   final Photographer photographer;
+  final VoidCallback? onMenuTap;
 
-  const PortfolioScreen({super.key, required this.photographer});
+  const PortfolioScreen({super.key, required this.photographer, this.onMenuTap});
 
   @override
   State<PortfolioScreen> createState() => _PortfolioScreenState();
@@ -139,6 +140,12 @@ class _PortfolioScreenState extends State<PortfolioScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Portfolio'),
+        leading: widget.onMenuTap != null
+            ? IconButton(
+                icon: const Icon(Icons.menu),
+                onPressed: widget.onMenuTap,
+              )
+            : null,
         actions: [
           IconButton(
             icon: const Icon(Icons.add_photo_alternate),
